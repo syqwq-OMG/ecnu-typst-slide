@@ -326,6 +326,19 @@
   },
 )
 
+#let bib-slide(
+  config: (:),
+  body,
+) = touying-slide-wrapper(self => {
+  set grid(align: top)
+  show selector(bibliography): it => {
+    show regex("\[\d+\]"): num => {
+      move(dy: -0.5em, image("pic/beamericonarticle.svg", height: 1.5em))
+    }
+    it
+  }
+  touying-slide(self: self, config: config, std.align(horizon, body))
+})
 
 /// Touying stargazer theme.
 ///

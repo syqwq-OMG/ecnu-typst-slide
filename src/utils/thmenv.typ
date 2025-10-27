@@ -38,13 +38,13 @@
   showybox(
     width: 100%,
     radius: 0.3em,
-    breakable: false,
+    breakable: true,
     padding: (top: 0em, bottom: 0em),
     frame: (
       body-color: fill.lighten(96%).transparentize(50%),
       border-color: fill.darken(10%),
       thickness: (left: 5pt),
-      inset: 1em,
+      inset: 1.1em,
       radius: 0em,
     ),
     [
