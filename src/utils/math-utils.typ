@@ -1,5 +1,5 @@
 #import "common-utils.typ": *
-#import "@preview/physica:0.9.6":*
+#import "@preview/physica:0.9.8":*
 
 #let translation = (
   problem: (

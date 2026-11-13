@@ -11,7 +11,8 @@
   ),
   config-common(
     slide-level: 2,
-    detect-overflow: true,
+    // Overflow detection is only supported for non-breakable slides.
+    detect-overflow: false,
     breakable: true
     // new-section-slide-fn: none,
   ),

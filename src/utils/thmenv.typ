@@ -1,4 +1,4 @@
-#import "@preview/theorion:0.4.0": *
+#import "@preview/theorion:0.6.0": *
 #import "@preview/showybox:2.0.4": showybox
 #import "common-utils.typ": *
 #import "math-utils.typ": translation
@@ -11,8 +11,9 @@
   text(font: (en-font-sans, cn-font-sans), weight: 350, fill: color)[#t]
 }
 #let default-thmtext(t, color: rgb("#000000")) = {
-  let a = t.children
-  if (a.at(0) == [ ]) {
+  // A short theorem body can be a single text element rather than a sequence.
+  let a = t.fields().at("children", default: (t,))
+  if a.len() > 0 and a.at(0) == [ ] {
     a.remove(0)
   }
   t = a.join()

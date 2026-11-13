@@ -1,5 +1,5 @@
-#import "@preview/itemize:0.1.2" as el
-#import "@preview/zebraw:0.5.5": zebraw
+#import "@preview/itemize:0.3.0" as el
+#import "@preview/zebraw:0.6.3": zebraw
 #import emoji: drops, eyes
 
 #let cn-font-serif = "Source Han Serif SC"  // 思源宋体
@@ -43,7 +43,7 @@
   set par(first-line-indent: 0em)
 
   // 更好的列表（列表项公式居中）
-  show ref: el.ref-enum
+  show: el.config.ref
   // show: el.default-enum-list
   set enum(numbering: "(1)", full: true)
 

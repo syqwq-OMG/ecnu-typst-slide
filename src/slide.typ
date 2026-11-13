@@ -40,10 +40,10 @@
 /// - title (string): The title of the theorem. Default is `none`.
 ///
 /// - it (content): The content of the theorem.
-#let tblock(title: none, it) = touying-fn-wrapper(_tblock.with(
-  title: title,
+#let tblock(title: none, it) = touying-fn-wrapper-raw(
+  _tblock.with(title: title),
   it,
-))
+)
 
 
 /// Default slide function for the presentation.
@@ -214,8 +214,14 @@
   touying-slide(
     self: self,
     config: config,
-    std.align(
-      self.store.align,
+    setting: std.align.with(self.store.align),
+    place(hide(heading(
+      level: self.slide-level,
+      utils.call-or-display(self, title),
+      bookmarked: false,
+      outlined: false,
+      numbering: none,
+    ))) +
       components.adaptive-columns(
         text(
           fill: self.colors.primary,
@@ -232,7 +238,6 @@
         ),
       )
         + args.pos().sum(default: none),
-    ),
   )
 })
 
@@ -285,7 +290,7 @@
     config-common(freeze-slide-counter: true),
     config-page(
       fill: self.colors.primary,
-      margin: 2em,
+      margin: 3em,
       header: none,
       background: place(
         horizon + right,
@@ -296,8 +301,15 @@
       footer: none,
     ),
   )
-  set text(fill: self.colors.neutral-lightest, weight: "bold", size: 1.5em)
-  touying-slide(self: self, config: config, std.align(align, body))
+  touying-slide(
+    self: self,
+    config: config,
+    setting: it => std.align(
+      align,
+      text(fill: self.colors.neutral-lightest, weight: "bold", size: 1.5em, it),
+    ),
+    body,
+  )
 })
 
 
@@ -310,9 +322,16 @@
 /// - body (array): is the content of the slide.
 #let ending-slide(config: (:), title: none, body) = touying-slide-wrapper(
   self => {
-    let content = {
+    let setting(body) = {
       set std.align(center + horizon)
       if title != none {
+        place(hide(heading(
+          level: self.slide-level,
+          title,
+          bookmarked: false,
+          outlined: false,
+          numbering: none,
+        )))
         block(
           fill: self.colors.tertiary,
           inset: (top: 0.7em, bottom: 0.7em, left: 3em, right: 3em),
@@ -322,7 +341,7 @@
       }
       body
     }
-    touying-slide(self: self, config: config, content)
+    touying-slide(self: self, config: config, setting: setting, body)
   },
 )
 
@@ -330,14 +349,17 @@
   config: (:),
   body,
 ) = touying-slide-wrapper(self => {
-  set grid(align: top)
-  show selector(bibliography): it => {
-    show regex("\[\d+\]"): num => {
-      move(dy: -0.5em, image("pic/beamericonarticle.svg", height: 1.5em))
+  let setting(body) = {
+    set grid(align: top)
+    show selector(bibliography): it => {
+      show regex("\[\d+\]"): num => {
+        move(dy: -0.5em, image("pic/beamericonarticle.svg", height: 1.5em))
+      }
+      it
     }
-    it
+    std.align(horizon, body)
   }
-  touying-slide(self: self, config: config, std.align(horizon, body))
+  touying-slide(self: self, config: config, setting: setting, body)
 })
 
 /// Touying stargazer theme.
@@ -457,7 +479,7 @@
 
   show: touying-slides.with(
     config-page(
-      paper: "presentation-" + aspect-ratio,
+      ..utils.page-args-from-aspect-ratio(aspect-ratio),
       header: header,
       footer: footer,
       header-ascent: 0em,
