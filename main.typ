@@ -11,6 +11,8 @@
   ),
   config-common(
     slide-level: 2,
+    detect-overflow: true,
+    breakable: true
     // new-section-slide-fn: none,
   ),
 )
@@ -67,10 +69,29 @@
     $<eq:0>
     则称 $X$ 为定义在 $Omega$ 上的*随机变量*。
 
+    $
+      P(X in A) = P({ omega in Omega | X(omega) in A })
+    $<eq:0>
+    则称 $X$ 为定义在 $Omega$ 上的*随机变量*。
+
+    $
+      P(X in A) = P({ omega in Omega | X(omega) in A })
+    $<eq:0>
+    则称 $X$ 为定义在 $Omega$ 上的*随机变量*。
+
+    $
+      P(X in A) = P({ omega in Omega | X(omega) in A })
+    $<eq:0>
+    则称 $X$ 为定义在 $Omega$ 上的*随机变量*。
+
+    $
+      P(X in A) = P({ omega in Omega | X(omega) in A })
+    $<eq:0>
+    则称 $X$ 为定义在 $Omega$ 上的*随机变量*。
+
     #context text.size
   ]
 
-  #pagebreak()
 
   #theorem(title: [等差数列求和])[
     对于首项为 $a_1$ ，末项为 $a_n$ ，公差为 $d$ ，项数为 $n$ 的等差数列，其前 $n$ 项和 $S_n$ 为：

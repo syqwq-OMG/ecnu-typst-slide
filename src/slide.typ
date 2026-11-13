@@ -1,4 +1,4 @@
-#import "@preview/touying:0.6.1": *
+#import "@preview/touying:0.8.0": *
 #import "utils/lib.typ": *
 
 #let _tblock(self: none, title: none, it) = {
@@ -417,13 +417,21 @@
     set std.align(top)
     // set std.align(horizon)
     grid(
-      rows: (1fr, 1fr),
-      // utils.call-or-display(self, self.store.navigation),
-      grid(
-        columns: (auto, auto),
-        align: horizon,
-        utils.call-or-display(self, self.store.navigation),
-        rect(fill: self.colors.primary, image("pic/logo-short.svg", height: 100%), height: 1.85em, inset: 5pt),
+      rows: (auto, auto),
+      row-gutter: 0pt,
+      // The logo is slightly taller than the navigation; fill the entire row
+      // so their height difference cannot expose a white seam.
+      block(
+        width: 100%,
+        fill: self.colors.neutral-darkest,
+        spacing: 0pt,
+        grid(
+          columns: (auto, auto),
+          column-gutter: 0pt,
+          align: horizon,
+          utils.call-or-display(self, self.store.navigation),
+          rect(fill: self.colors.primary, image("pic/logo-short.svg", height: 100%), height: 1.85em, inset: 5pt),
+        ),
       ),
       utils.call-or-display(self, self.store.header),
     )
@@ -454,7 +462,8 @@
       footer: footer,
       header-ascent: 0em,
       footer-descent: 0em,
-      margin: (top: 3.5em, bottom: 2.5em, x: 2.5em),
+      // Reserve room for both header rows and a gap above continued boxes.
+      margin: (top: 4.5em, bottom: 2.5em, x: 2.5em),
       background: place(
         horizon + right,
         dx: 180pt,
